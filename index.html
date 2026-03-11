@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nil'in Partisi 🍺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c1: #FFD400;
+      --c2: #FFC300;
+      --c3: #FF8C00;
+      --c4: #FF5F00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: transparent;
+      color: #fff;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url('brewing-power.jpg') center/cover;
+      filter: blur(5px) brightness(0.55);
+      transform: scale(1.05);
+      z-index: -1;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      color: #fff;
+      text-align: center;
+      padding: 60px 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .hero-badge {
+      display: inline-block;
+      border: 2px solid var(--c1);
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      line-height: 86px;
+      font-size: 44px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span {
+      color: var(--c1);
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      color: #fff;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px auto;
+      max-width: 360px;
+      position: relative;
+      z-index: 1;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #fff;
+      opacity: 0.5;
+    }
+    .divider-icon { width: 48px; height: 48px; }
+
+    /* ── SECTION DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px auto;
+      max-width: 360px;
+    }
+    .section-divider::before, .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 200, 50, 0.5);
+    }
+    .section-divider img { width: 48px; height: 48px; }
+
+    /* ── EVENT INFO ── */
+    .info-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      border-top: 4px solid rgba(255, 200, 50, 0.5);
+      border-bottom: 4px solid rgba(255, 200, 50, 0.5);
+    }
+
+    .info-card {
+      padding: 32px 24px;
+      text-align: center;
+      border-right: 2px solid rgba(255, 200, 50, 0.5);
+    }
+    .info-card:last-child { border-right: none; }
+
+    @media (max-width: 640px) {
+      .info-card {
+        border-right: none;
+        border-bottom: 2px solid rgba(255, 200, 50, 0.5);
+      }
+      .info-card:last-child { border-bottom: none; }
+    }
+
+    .info-icon { font-size: 32px; margin-bottom: 10px; }
+
+    .info-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .info-value a {
+      color: var(--c4);
+      text-decoration: none;
+    }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      color: #fff;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .countdown-section h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      margin-bottom: 28px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-box {
+      border: 2px solid rgba(255, 200, 50, 0.5);
+      border-radius: 8px;
+      min-width: 80px;
+      padding: 16px 12px 12px;
+    }
+
+    .countdown-num {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 6px;
+    }
+
+    /* ── ABOUT ── */
+    .about-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .about-section p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #fff;
+    }
+
+    .hop-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hop-tag {
+      background: var(--c2);
+      color: #000;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── BEER MENU ── */
+    .menu-section {
+      padding: 56px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 200, 50, 0.3);
+    }
+
+    .menu-section h2 {
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .menu-section .menu-sub {
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 36px;
+    }
+
+    .menu-link {
+      display: inline-block;
+      background: var(--c4);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: 'Fraunces', serif;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .menu-link:hover { background: var(--c3); }
+
+    /* ── RSVP ── */
+    .rsvp-section {
+      padding: 56px 24px;
+      border-top: 1px solid rgba(255, 200, 50, 0.3);
+    }
+
+    .rsvp-section h2 {
+      text-align: center;
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .rsvp-section .rsvp-sub {
+      text-align: center;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 36px;
+    }
+
+    .rsvp-form {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-family: 'DM Sans', sans-serif;
+      color: #fff;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 2px solid rgba(255, 200, 50, 0.5);
+      background: white;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #000;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--c4);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .rsvp-btn {
+      background: var(--c4);
+      color: #fff;
+      border: 2px solid rgba(255, 200, 50, 0.5);
+      border-radius: 6px;
+      padding: 15px;
+      font-size: 1rem;
+      font-family: 'Fraunces', serif;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .rsvp-btn:hover { background: var(--c3); }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      background: var(--c4);
+      color: #fff;
+      border-radius: 8px;
+      padding: 24px;
+      font-size: 1.1rem;
+    }
+    .success-msg .big { font-size: 2rem; margin-bottom: 8px; }
+
+    /* ── PLAYLIST ── */
+    .playlist-section {
+      padding: 56px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 200, 50, 0.3);
+    }
+
+    .playlist-section h2 {
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .playlist-section .playlist-sub {
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 36px;
+    }
+
+    .playlist-form {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .playlist-success-msg {
+      display: none;
+      text-align: center;
+      background: rgba(255, 200, 50, 0.15);
+      border: 1px solid rgba(255, 200, 50, 0.5);
+      color: #fff;
+      border-radius: 8px;
+      padding: 24px;
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .playlist-success-msg .big { font-size: 2rem; margin-bottom: 8px; }
+
+    /* ── FOOTER ── */
+    footer {
+      color: #fff;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.85rem;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🍺</div>
+  <h1>Nil'in<br/><span>Bira Partisi</span></h1>
+  <p class="hero-sub">Küçük mucize, büyük parti — craft bira eşliğinde!</p>
+  <div class="divider">
+    <img src="hop.png" class="divider-icon" alt="hop" />
+  </div>
+</section>
+
+<!-- EVENT INFO -->
+<section class="info-section">
+  <div class="info-card">
+    <div class="info-icon">🗓️</div>
+    <div class="info-label">Tarih</div>
+    <div class="info-value">5 Nisan 2026</div>
+  </div>
+  <div class="info-card">
+    <div class="info-icon">🕖</div>
+    <div class="info-label">Saat</div>
+    <div class="info-value">13:00</div>
+  </div>
+  <div class="info-card">
+    <div class="info-icon">📍</div>
+    <div class="info-label">Mekan</div>
+    <div class="info-value">
+      Sanayi 1-A (Maslak)<br/>
+      <a href="https://maps.app.goo.gl/1PU8WZs6zJeWzkVP8" target="_blank">Haritada Gör →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <h2>Partiye Kalan Süre</h2>
+  <div class="countdown-grid">
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-days">--</div>
+      <div class="countdown-label">Gün</div>
+    </div>
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-hours">--</div>
+      <div class="countdown-label">Saat</div>
+    </div>
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-mins">--</div>
+      <div class="countdown-label">Dakika</div>
+    </div>
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-secs">--</div>
+      <div class="countdown-label">Saniye</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <h2>Nasıl Bir Gün Olacak?</h2>
+  <p>
+    Küçük bebeğimizin dünyaya gelişinin 1. ayını, en seçkin craft biraları eşliğinde kutluyoruz.
+    Güzel bira, iyi sohbet ve en sevdiklerimizle dolu bir gün sizi bekliyor.
+  </p>
+  <div class="hop-list">
+    <span class="hop-tag">🍺 Craft Bira Seçkisi</span>
+    <span class="hop-tag">🥨 Atıştırmalıklar</span>
+    <span class="hop-tag">🎶 Müzik</span>
+    <span class="hop-tag">👶 1 Aylık Bebek</span>
+    <span class="hop-tag">🌿 İyi Hava</span>
+  </div>
+</section>c
+
+<!-- PLAYLIST -->
+<section class="playlist-section">
+  <h2>Playlist'e Ekle 🎶</h2>
+  <p class="playlist-sub">Çalınmasını istediğin şarkıyı öner!</p>
+
+  <form class="playlist-form" id="playlist-form">
+    <input type="hidden" name="_subject" value="Yeni Şarkı Önerisi — Nil'in Bira Partisi" />
+    <div class="form-group">
+      <label for="song-name">Şarkı Adı & Sanatçı</label>
+      <input type="text" id="song-name" name="song" placeholder="Örn: Daft Punk — Get Lucky" required />
+    </div>
+    <div class="form-group">
+      <label for="song-link">Spotify veya YouTube Linki</label>
+      <input type="url" id="song-link" name="link" placeholder="https://open.spotify.com/..." />
+    </div>
+    <button type="submit" class="rsvp-btn">Öner 🎵</button>
+  </form>
+
+  <div class="playlist-success-msg" id="playlist-success-msg">
+    <div class="big">🎵</div>
+    Şarkı talebiniz alındı, fakat baba Porti çalınacağının garantisini vermez 😄
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp-section">
+  <h2>Katılım Onayı</h2>
+  <p class="rsvp-sub">Lütfen gelinceye kadar bize haber verin 🍻</p>
+
+  <form class="rsvp-form" id="rsvp-form">
+    <div class="form-group">
+      <label for="name">Adınız Soyadınız</label>
+      <input type="text" id="name" name="name" placeholder="Lil Porti" required />
+    </div>
+    <div class="form-group">
+      <label for="guests">Kaç Kişi Geliyorsunuz?</label>
+      <select id="guests" name="guests">
+        <option value="1">Sadece ben</option>
+        <option value="2">2 Kişi</option>
+        <option value="3">3 Kişi</option>
+        <option value="4+">4+ Kişi</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="note">Not (opsiyonel)</label>
+      <textarea id="note" name="note" placeholder="Bir şey iletmek ister misiniz?"></textarea>
+    </div>
+    <button type="submit" class="rsvp-btn">Geliyorum! 🍺</button>
+  </form>
+
+  <div class="success-msg" id="success-msg">
+    <div class="big">🎉</div>
+    Süper! Görüşmek üzere, sizi bekliyoruz!
+  </div>
+</section>
+
+<!-- BEER MENU -->
+<section class="menu-section">
+  <h2>Bira Menüsü 🍺</h2>
+  <a class="menu-link" href="https://untappd.com/v/sanayi-1a/10507754" target="_blank">
+    Untappd'de Bira Menüsünü Gör →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Nil'in Bira Partisi&nbsp;·&nbsp; Craft Bira Partisi &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<script>
+  // ── COUNTDOWN ──
+  // Parti tarihini buraya girin: new Date('YYYY-MM-DDTHH:MM:SS')
+  const partyDate = new Date('2026-04-05T13:00:00');
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = partyDate - now;
+
+    if (diff <= 0) {
+      document.querySelector('.countdown-section h2').textContent = '🎉 Parti Başladı!';
+      ['days','hours','mins','secs'].forEach(id => {
+        document.getElementById('cd-' + id).textContent = '00';
+      });
+      return;
+    }
+
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent  = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── PLAYLIST FORM ──
+  document.getElementById('playlist-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = this.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Gönderiliyor...';
+
+    try {
+      const res = await fetch('https://formspree.io/f/mqeyqkrl', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(this)
+      });
+
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('playlist-success-msg').style.display = 'block';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Öner 🎵';
+        alert('Bir hata oluştu, lütfen tekrar deneyin.');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Öner 🎵';
+      alert('Bağlantı hatası, lütfen tekrar deneyin.');
+    }
+  });
+
+  // ── RSVP FORM ──
+  document.getElementById('rsvp-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = this.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Gönderiliyor...';
+
+    try {
+      const res = await fetch('https://formspree.io/f/mqeyqkrl', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(this)
+      });
+
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Geliyorum! 🍺';
+        alert('Bir hata oluştu, lütfen tekrar deneyin.');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Geliyorum! 🍺';
+      alert('Bağlantı hatası, lütfen tekrar deneyin.');
+    }
+  });
+</script>
+
+</body>
+</html>
